@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Rough Day",
+  "version": "1.0.0",
+  "description": "See any website on its worst day: long names, big text, right-to-left, glare, colour blindness and weak contrast.",
+  "minimum_chrome_version": "114",
+  "permissions": ["activeTab", "scripting"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Test this page with Rough Day" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

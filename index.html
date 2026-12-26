@@ -2,137 +2,103 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Rough Day design tools</title>
-<meta name="claude:search" content="Rough Day is a set of five small browser tools that show a design under bad conditions. Paste a component to see it with long names, empty data and right-to-left text; view a screenshot through blur, glare and colour blindness; find the nearest colour that passes contrast; preview an icon at tiny sizes; check an error message. Coral pink pages with a sticking-plaster motif. Also: UI stress test, contrast fixer, favicon tester, error message linter.">
-<meta name="description" content="Five free tools that show your design on its worst day. Nothing you paste is uploaded.">
+<title>Rough Day website tester</title>
+<meta name="claude:search" content="Home page of Rough Day, a free browser extension that shows how any website breaks with long names, huge numbers, right-to-left text, 200% text and missing images, and how it looks in glare or with colour blindness. Visitors can run it on the page itself and download it. Coral pink page with a sample booking site in a browser window.">
+<meta name="description" content="A free Chrome and Edge extension that shows how any website breaks on a bad day, then puts it back.">
+<meta property="og:title" content="See how any website breaks on a bad day">
+<meta property="og:description" content="A free extension for Chrome and Edge. Long names, big text, right-to-left, glare and weak contrast, on any page you open.">
+<meta property="og:image" content="https://sanjayvs.com/rough-day/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8f7a'/%3E%3Cg transform='rotate(-45 32 32)'%3E%3Crect x='6' y='20' width='52' height='24' rx='12' fill='%23fff1e6'/%3E%3Crect x='22' y='20' width='20' height='24' fill='%23341018'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="extension/icons/48.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header>
-  <a class="brand" href="#home"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-45 32 32)"><rect x="4" y="19" width="56" height="26" rx="13" fill="var(--plaster)"/><rect x="21" y="19" width="22" height="26" fill="var(--ink)"/></g></svg>Rough Day</a>
-  <nav aria-label="Tools">
-    <a href="#worst-case">Worst Case</a><a href="#squint">Squint</a><a href="#near-pass">Near Pass</a><a href="#small-fry">Small Fry</a><a href="#sorry-state">Sorry State</a>
-  </nav>
+  <a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-45 32 32)"><rect x="4" y="19" width="56" height="26" rx="13" fill="var(--plaster)"/><rect x="21" y="19" width="22" height="26" fill="var(--ink)"/></g></svg>Rough Day</a>
+  <nav aria-label="Main"><a href="#tests">What it tests</a><a href="#install">Install</a><a href="tools.html">Paste-in tools</a></nav>
 </header>
 
 <main>
-<section id="view-home" class="view">
-  <div class="hero">
-    <div class="pitch">
-      <h1>See your design on its worst day</h1>
-      <p>Real people have long names, bright sunlight, old phones and failed payments. These five free tools show you what they see, before they do.</p>
-      <a class="btn" href="#worst-case">Stress a component</a>
-    </div>
-    <div class="wreck" role="img" aria-label="A profile card with a name so long it breaks out of the card, patched with sticking plasters">
-      <div class="phone">
-        <div class="ph-top"><i></i><b>Team</b><i></i></div>
-        <div class="ph-card"><span class="av">W</span><div><strong>Wolfeschlegelsteinhausen-Featherstonehaugh</strong><small>Senior Regional Coordin…</small></div></div>
-        <div class="ph-card two"><span class="av b"></span><div><strong>undefined undefined</strong><small>Joined NaN days ago</small></div></div>
-        <div class="ph-btn">Einladungsbestätigung erneut versenden</div>
-        <div class="ph-err">Error 0x80004005. Invalid input.</div>
-      </div>
-      <span class="pl p1"></span><span class="pl p2"></span><span class="pl p3"></span>
-    </div>
-  </div>
-  <div class="list" id="tool-list"></div>
-</section>
-
-<section id="view-worst-case" class="view" hidden>
-  <div class="head"><h1>Worst Case</h1><p>Paste a component. See it with the longest name, no data, bigger text and other languages, with the breakages marked.</p></div>
-  <div class="work">
-    <div class="split-in">
-      <label for="wc-html">Your HTML and CSS</label>
-      <textarea id="wc-html" spellcheck="false" rows="13"></textarea>
-      <div class="row">
-        <label for="wc-width">Frame width</label>
-        <select id="wc-width"><option value="280">280px</option><option value="320" selected>320px</option><option value="375">375px</option><option value="480">480px</option></select>
-        <button id="wc-reset" type="button" class="quiet">Load the sample</button>
-      </div>
-      <p class="note">Scripts are removed, and web fonts and images from other sites may not load.</p>
-    </div>
-    <p id="wc-sum" class="verdict" aria-live="polite"></p>
-    <div id="wc-out" class="frames"></div>
-  </div>
-</section>
-
-<section id="view-squint" class="view" hidden>
-  <div class="head"><h1>Squint</h1><p>Drop in a screenshot and look at it through blur, glare, a dim screen or colour blindness.</p></div>
-  <div class="work">
-    <div class="row">
-      <label class="file btn" for="sq-file">Choose a screenshot<input id="sq-file" type="file" accept="image/*"></label>
-      <button id="sq-reset" type="button" class="quiet">Use the sample</button>
-      <span class="note">You can also drop or paste an image.</span>
-    </div>
-    <div class="squint">
-      <div class="stage" id="sq-stage"><img id="sq-a" alt="Your screenshot, unchanged"><div class="over" id="sq-over"><img id="sq-b" alt="Your screenshot with the chosen condition applied"><i id="sq-glare"></i></div><span class="bar" id="sq-bar"></span></div>
-      <div class="panel">
-        <div id="sq-modes" class="modes" role="group" aria-label="Condition"></div>
-        <label for="sq-power">Strength <output id="sq-val"></output></label><input id="sq-power" type="range" min="5" max="100" value="70">
-        <label for="sq-split">Compare with the original</label><input id="sq-split" type="range" min="0" max="100" value="35">
-        <p id="sq-tip" class="tip"></p>
+<section class="top">
+  <div class="win" id="sample">
+    <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>moorlandcabins.example</span></div>
+    <div class="cabin">
+      <img src="cabin.svg" alt="A cabin on a hill at dusk">
+      <div class="info">
+        <h2>Ridge cabin for two</h2>
+        <div class="host"><b>MK</b><span>Mina Kaur</span><em>Host</em></div>
+        <dl><div><dt>Guests</dt><dd>48</dd></div><div><dt>Nights</dt><dd>310</dd></div><div><dt>Rating</dt><dd>4.9</dd></div></dl>
+        <div class="pay"><strong>£92 a night</strong><button type="button" class="book">Book this cabin</button></div>
+        <p class="faint">Free to cancel until Friday</p>
       </div>
     </div>
-    <p class="note">These are simulations. They help you spot risks but don't replace testing with people.</p>
+  </div>
+  <div class="say">
+    <h1>See how any website breaks on a bad day</h1>
+    <p>Real visitors have long names, big text and sun on the screen. Open a site, click Rough Day, and it shows you what falls apart. Then it puts the page back.</p>
+    <div class="row"><button type="button" class="btn" id="try">Break this page</button><a class="btn second" href="#install">Get the extension</a></div>
+    <p class="small">Free for Chrome and Edge on a computer. The cabin site is a sample, built to break.</p>
   </div>
 </section>
 
-<section id="view-near-pass" class="view" hidden>
-  <div class="head"><h1>Near Pass</h1><p>Get the closest colour that passes contrast, so your brand still looks like your brand.</p></div>
-  <div class="work">
-    <div class="np-in">
-      <div><label for="np-list">Text colours, one hex per line</label><textarea id="np-list" rows="6" spellcheck="false"></textarea></div>
-      <div><label for="np-bg">Background</label><div class="hex"><input id="np-pick" type="color" aria-label="Pick background"><input id="np-bg" type="text" spellcheck="false" maxlength="7"></div>
-      <label for="np-target">It must pass</label><select id="np-target"><option value="4.5">AA body text, 4.5 to 1</option><option value="3">AA large text and icons, 3 to 1</option><option value="7">AAA body text, 7 to 1</option></select></div>
-    </div>
-    <div class="row"><p id="np-sum" class="verdict" aria-live="polite"></p><button id="np-copy" type="button" class="btn">Copy as CSS variables</button></div>
-    <div id="np-out" class="pairs"></div>
+<section class="band" id="tests">
+  <h2>Six ways to have a rough day</h2>
+  <ul class="six">
+    <li><h3>Long names</h3><p class="ex"><s>Ana Ruiz</s> <b>Wolfeschlegel­steinhausen-Featherstone­haugh</b></p></li>
+    <li><h3>Huge numbers</h3><p class="ex"><s>128</s> <b>1,234,567,890</b></p></li>
+    <li><h3>A longer language</h3><p class="ex"><s>Follow</s> <b>Föllöw ëxträ wörds</b></p></li>
+    <li><h3>Right to left</h3><p class="ex"><s>Your orders</s> <b lang="ar" dir="rtl">الطلبات والرسائل</b></p></li>
+    <li><h3>Text at 200%</h3><p class="ex"><s>Read more</s> <b class="twice">Read more</b></p></li>
+    <li><h3>Images fail to load</h3><p class="ex"><s>A photo</s> <b>A gap, with or without a description</b></p></li>
+  </ul>
+  <p class="after">It compares the page before and after, so you only see the breaks each test caused. Click one to jump to it, or copy the whole list for whoever fixes it.</p>
+</section>
+
+<section class="band blush">
+  <h2>Look at it with other eyes</h2>
+  <div class="eyes" id="eyes"></div>
+  <p class="after">These are simulations. They help you spot risks but don't replace testing with people.</p>
+</section>
+
+<section class="band fix">
+  <div><h2>Fix faint text without losing the brand</h2><p>It finds text that's too faint to read, suggests the closest shade that passes, and lets you try it on the page.</p></div>
+  <div class="shade"><span style="color:#ff6f59">Book now<small>#ff6f59 is 2.73 to 1</small></span><span style="color:#d24633">Book now<small>#d24633 is 4.50 to 1</small></span></div>
+</section>
+
+<section class="band" id="install">
+  <h2>Install it</h2>
+  <div class="inst">
+    <div class="get"><a class="btn" href="rough-day-extension.zip" download>Download the extension</a><p class="small">Version 1.0.0, for Chrome or Edge 114 and later. The <a href="https://github.com/sanjayvs1/rough-day">source code</a> is public.</p></div>
+    <ol><li>Unzip the download.</li><li>Open <code>chrome://extensions</code>, or <code>edge://extensions</code> in Edge.</li><li>Turn on <b>Developer mode</b>, choose <b>Load unpacked</b> and pick the unzipped folder.</li><li>Open any site and click the Rough Day button.</li></ol>
   </div>
 </section>
 
-<section id="view-small-fry" class="view" hidden>
-  <div class="head"><h1>Small Fry</h1><p>Your icon looks great at 512 pixels. Here it is where people will actually see it.</p></div>
-  <div class="work">
-    <div class="row">
-      <label class="file btn" for="sf-file">Choose an icon<input id="sf-file" type="file" accept="image/*"></label>
-      <button id="sf-reset" type="button" class="quiet">Use the sample</button>
-      <label for="sf-name">App name</label><input id="sf-name" type="text" maxlength="40" value="Harbor Notes">
-    </div>
-    <div id="sf-out" class="fry"></div>
-    <div id="sf-checks" class="checks" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="view-sorry-state" class="view" hidden>
-  <div class="head"><h1>Sorry State</h1><p>Check an error message for blame, jargon and dead ends, then write a better one.</p></div>
-  <div class="work">
-    <label for="ss-msg">Your error message</label>
-    <textarea id="ss-msg" rows="3"></textarea>
-    <div class="row" id="ss-samples" aria-label="Sample messages"></div>
-    <p id="ss-sum" class="verdict" aria-live="polite"></p>
-    <p id="ss-mark" class="marked"></p>
-    <div id="ss-checks" class="checks"></div>
-    <h2>Write a better one</h2>
-    <div class="build">
-      <div><label for="ss-a">What happened?</label><input id="ss-a" type="text" value="We couldn't take your payment because the card has expired"></div>
-      <div><label for="ss-b">What is safe?</label><input id="ss-b" type="text" value="Your order is saved and you haven't been charged"></div>
-      <div><label for="ss-c">What can they do now?</label><input id="ss-c" type="text" value="Add a different card to finish"></div>
-    </div>
-    <div class="dialog"><p id="ss-new"></p><button id="ss-copy" type="button" class="btn">Copy message</button></div>
-    <p class="note">The checks use word lists and work for English only. Read the result yourself before you ship it.</p>
-  </div>
+<section class="band blush">
+  <h2>What it can and can't see</h2>
+  <div class="two"><p><b>Your pages stay yours.</b> It only runs on a page when you click its button. It collects nothing and sends nothing anywhere. Read the <a href="privacy.html">privacy page</a>.</p><p><b>It isn't the last word.</b> It can't test text inside frames, web components or editors, and it checks one window size at a time. Have a person look at what it finds.</p></div>
 </section>
 </main>
 
-<footer><p>Everything runs in your browser. What you paste or drop in here isn't uploaded.</p><p>Free to use, with no account.</p></footer>
+<footer><p>Rough Day is free, with no account.</p><p><a href="privacy.html">Privacy</a> &nbsp; <a href="tools.html">Paste-in tools</a> &nbsp; <a href="https://github.com/sanjayvs1/rough-day">Source code</a></p></footer>
 
-<script src="core.js"></script>
-<script src="worst-case.js"></script>
-<script src="squint.js"></script>
-<script src="near-pass.js"></script>
-<script src="small-fry.js"></script>
-<script src="sorry-state.js"></script>
+<script>
+{
+  const views = [['As designed', 'none'], ['Blurred', 'blur(2.5px)'], ['In sunlight', 'contrast(.6) brightness(1.3)'], ['Dim screen', 'brightness(.35)'], ['No colour', 'grayscale(1)'], ['Deuteranopia', 'url(#deutan)']];
+  document.getElementById('eyes').innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="deutan"><feColorMatrix values=".367322 .860646 -.227968 0 0 .280085 .672501 .047413 0 0 -.01182 .04294 .968881 0 0 0 0 0 1 0"/></filter></svg>' +
+    views.map(([name, f]) => `<figure><div class="mini" style="filter:${f}" aria-hidden="true"><p>Orders today</p><i style="width:86%;background:#d64545"></i><i style="width:58%;background:#2e9e4f"></i><i style="width:71%;background:#d64545"></i><span>Send update</span></div><figcaption>${name}</figcaption></figure>`).join('');
+
+  // The demo runs the extension's own files on this page.
+  const button = document.getElementById('try');
+  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  button.addEventListener('click', async () => {
+    if (globalThis.RoughDay?.toggle) { RoughDay.toggle(); return; }
+    try { await load('extension/engine.js'); await load('extension/panel.js'); }
+    catch { button.textContent = "The demo didn't load. Try again"; }
+  });
+}
+</script>
 </body>
 </html>

@@ -109,7 +109,7 @@ globalThis.RoughDay ??= (() => {
       }
       if (r - l < 2 || b - t < 2) continue;
       const slack = parseFloat(css(e).fontSize) * .35;
-      let doneX = false, doneY = false, float = false, hidden = false, issue = null, block = null;
+      let doneX = false, doneY = false, float = false, hidden = false, issue = null, block = null, seenL = l, seenR = r, seenT = t, seenB = b;
       for (let a = e; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
         const s = css(a), inline = s.display === 'inline' || s.display === 'contents';
         if (/fixed|sticky/.test(s.position)) float = true;
@@ -118,6 +118,8 @@ globalThis.RoughDay ??= (() => {
         const q = box(a);
         // A one-pixel box is text meant only for screen readers.
         if ((q.width <= 1 || q.height <= 1) && s.overflowX !== 'visible') { hidden = true; break; }
+        // Only the part a person can see can collide with other text.
+        if (s.overflowX !== 'visible') { seenL = Math.max(seenL, q.left); seenR = Math.min(seenR, q.right); seenT = Math.max(seenT, q.top); seenB = Math.min(seenB, q.bottom); }
         const painted = !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(s.backgroundColor) || (parseFloat(s.borderRightWidth) > 0 && parseFloat(s.borderBottomWidth) > 0);
         if (!doneX && !issue) {
           const over = Math.round(Math.max(r - q.right, q.left - l));
@@ -137,7 +139,7 @@ globalThis.RoughDay ??= (() => {
       const font = parseFloat(css(e).fontSize), lead = parseFloat(css(block || e).lineHeight);
       if (!issue && lead < font * .92 && b - t > font * 1.6) issue = ['lines', 0];
       if (issue) found.set(e, { kind: issue[0], px: issue[1] });
-      else if (!float && !doneX && !doneY) items.push({ e, block: block || e, l, r, t, b });
+      else if (!float && seenR - seenL > 2 && seenB - seenT > 2) items.push({ e, block: block || e, l: seenL, r: seenR, t: seenT, b: seenB });
     }
 
     // Text sitting on other text, from two separate blocks.
